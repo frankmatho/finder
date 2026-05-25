@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wildlife Identifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav>
+        <div class="nav-brand">🦅 Wildlife Identifier</div>
+        <a href="/history" class="nav-link">📋 My Sightings</a>
+    </nav>
+
+    <main>
+        <div class="hero">
+            <h1>Identify Any Bird or Insect</h1>
+            <p>Take a photo or upload an image for instant AI-powered identification</p>
+        </div>
+
+        <div class="card upload-card">
+            <!-- Upload / Camera Toggle -->
+            <div class="tab-group">
+                <button class="tab active" id="uploadTab" onclick="switchTab('upload')">📁 Upload Image</button>
+                <button class="tab" id="cameraTab" onclick="switchTab('camera')">📸 Use Camera</button>
+            </div>
+
+            <!-- Upload Section -->
+            <div id="uploadSection">
+                <div class="drop-zone" id="dropZone">
+                    <div class="drop-icon">🖼️</div>
+                    <p>Drag & drop an image here or</p>
+                    <label class="btn btn-secondary" for="fileInput">Browse Files</label>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                </div>
+            </div>
+
+            <!-- Camera Section -->
+            <div id="cameraSection" style="display:none;">
+                <div class="camera-container">
+                    <video id="video" autoplay playsinline></video>
+                    <canvas id="canvas" style="display:none;"></canvas>
+                </div>
+                <div class="camera-controls">
+                    <button class="btn btn-primary" id="startCamera" onclick="startCamera()">▶ Start Camera</button>
+                    <button class="btn btn-success" id="captureBtn" onclick="capturePhoto()" style="display:none;">📸 Capture</button>
+                    <button class="btn btn-secondary" id="retakeBtn" onclick="retakePhoto()" style="display:none;">🔄 Retake</button>
+                </div>
+            </div>
+
+            <!-- Preview -->
+            <div id="previewContainer" style="display:none;">
+                <img id="preview" src="" alt="Preview">
+                <button class="btn btn-primary" id="identifyBtn" onclick="identifySpecies()">🔍 Identify Species</button>
+            </div>
+        </div>
+
+        <!-- Loading -->
+        <div class="card loading-card" id="loadingCard" style="display:none;">
+            <div class="spinner"></div>
+            <p>Analyzing your image with AI...</p>
+        </div>
+
+        <!-- Results -->
+        <div class="card result-card" id="resultCard" style="display:none;">
+            <h2>🔬 Identification Result</h2>
+            <div class="result-grid">
+                <div class="result-item">
+                    <span class="result-label">Species</span>
+                    <span class="result-value" id="resSpecies">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Category</span>
+                    <span class="result-value" id="resCategory">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Habitat</span>
+                    <span class="result-value" id="resHabitat">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Confidence</span>
+                    <span class="result-value" id="resConfidence">-</span>
+                </div>
+            </div>
+            <div class="fun-fact">
+                <span>💡 Fun Fact</span>
+                <p id="resFunFact">-</p>
+            </div>
+            <div class="result-actions">
+                <button class="btn btn-success" onclick="saveSighting()">💾 Save Sighting</button>
+                <button class="btn btn-secondary" onclick="resetApp()">🔄 Identify Another</button>
+            </div>
+            <p class="save-message" id="saveMessage"></p>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

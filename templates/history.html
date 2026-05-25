@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Sightings - Wildlife Identifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav>
+        <div class="nav-brand">Finder</div>
+        <a href="/" class="nav-link">🏠 Home</a>
+    </nav>
+
+    <main>
+        <div class="hero">
+            <h1>📋 My Sighting History</h1>
+            <p>All the birds and insects you've identified so far</p>
+        </div>
+
+        {% if sightings %}
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">{{ sightings|length }}</div>
+                <div class="stat-label">Total Sightings</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ sightings|selectattr('category', 'equalto', 'Bird')|list|length }}</div>
+                <div class="stat-label">Birds Spotted</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ sightings|selectattr('category', 'equalto', 'Insect')|list|length }}</div>
+                <div class="stat-label">Insects Spotted</div>
+            </div>
+        </div>
+
+        <!-- Sightings Table -->
+        <div class="card">
+            <table class="sightings-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Species</th>
+                        <th>Category</th>
+                        <th>Habitat</th>
+                        <th>Confidence</th>
+                        <th>Date Spotted</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in sightings %}
+                    <tr>
+                        <td>{{ s.id }}</td>
+                        <td><strong>{{ s.species }}</strong></td>
+                        <td>
+                            <span class="badge {{ 'badge-bird' if s.category == 'Bird' else 'badge-insect' }}">
+                                {{ '🦅' if s.category == 'Bird' else '🦋' }} {{ s.category }}
+                            </span>
+                        </td>
+                        <td>{{ s.habitat }}</td>
+                        <td>
+                            <span class="confidence {{ s.confidence | lower }}">{{ s.confidence }}</span>
+                        </td>
+                        <td>{{ s.date_spotted }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+        <!-- Empty State -->
+        <div class="card empty-state">
+            <div class="empty-icon">🔭</div>
+            <h2>No sightings yet!</h2>
+            <p>Go identify your first bird or insect to see it here.</p>
+            <a href="/" class="btn btn-primary">Start Identifying</a>
+        </div>
+        {% endif %}
+    </main>
+</body>
+</html>
